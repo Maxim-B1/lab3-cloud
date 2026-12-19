@@ -31,7 +31,7 @@ iot-serverless-azure/
 ### 1. Розгортання інфраструктури в Azure
 ~~~bash
 cd terraform
-export TF_VAR_ingest_api_key="super-secret-iot-key-2026"
+export TF_VAR_ingest_api_key="<ваш-ключ>"
 terraform init
 terraform apply -auto-approve
 ~~~
@@ -44,7 +44,7 @@ docker build -t iot-emulator .
 INGEST_URL=$(cd ../terraform && terraform output -raw ingest_url)
 docker run --rm \
   -e TARGET_URL="$INGEST_URL" \
-  -e API_KEY="super-secret-iot-key-2026" \
+  -e API_KEY="<ваш-ключ>" \
   -e RUN_DURATION_SEC=15 \
   iot-emulator
 ~~~
